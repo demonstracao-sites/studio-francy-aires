@@ -35,7 +35,7 @@ const serviceContent = {
   cortes: ['CORTES E FINALIZAÇÃO', 'Do long bob ao corte em camadas.', 'Curto, médio ou longo: veja os cortes na galeria e leve suas referências. Converse com a Francy sobre o comprimento, o acabamento e a sua rotina.', 'Conversar sobre meu corte'],
   cuidados: ['TERAPIA E TRATAMENTOS CAPILARES', 'O cuidado começa pela avaliação.', 'Terapia capilar, reconstrução e selagem fazem parte dos atendimentos do studio. Conte o histórico do seu cabelo para consultar o atendimento indicado.', 'Consultar um tratamento'],
   beleza: ['MAQUIAGEM, PENTEADOS E FORMATURAS', 'Pronta para celebrar.', 'Produção para formandos, maquiagem e penteados. Compartilhe suas referências, a data e o horário do evento para combinar seu atendimento.', 'Consultar minha produção'],
-  unhas: ['UNHAS E SPA DOS PÉS', 'Seu estilo, até nas pontas.', 'Alongamento de unhas em gel, blindagem, esmaltação em gel, postiça realista e unhas normais. Para os pés, consulte também o spa dos pés e a pedicure.', 'Agendar unhas e pés']
+  unhas: ['MANICURE E PEDICURE', 'Seu estilo, até nas pontas.', 'Alongamento de unhas em gel, blindagem, esmaltação em gel, postiça realista e unhas normais. Para os pés, consulte também o spa dos pés e a pedicure.', 'Agendar manicure e pedicure']
 };
 const serviceImages = {
   cor: ['mechas-loiras.webp', 'Mechas loiras em cabelo na altura dos ombros'],
