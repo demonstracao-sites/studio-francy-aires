@@ -8,13 +8,14 @@ menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expa
 navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && navigation.classList.contains('open')) { closeMenu(); menu.focus(); } });
 window.matchMedia('(max-width:800px)').addEventListener('change', closeMenu);
+document.querySelectorAll('.service-tabs button, .service-photo, .work, .contact-details > div, .map, .closing > *').forEach(element => element.classList.add('reveal'));
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove('pending'); observer.unobserve(entry.target); } }), { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(element => { element.classList.add('pending'); observer.observe(element); });
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) { document.querySelectorAll('.pending').forEach(element => element.classList.remove('pending')); observer.disconnect(); } });
 }
 let framePending = false;
-function updateScroll() { header.classList.toggle('compact', window.scrollY > 60); const offset = !reducedMotion.matches && window.innerWidth >= 1000 ? Math.min(window.scrollY * .14, 85) : 0; document.querySelector('.hero-photo').style.setProperty('--parallax', `${offset}px`); framePending = false; }
+function updateScroll() { header.classList.toggle('compact', window.scrollY > 60); const offset = !reducedMotion.matches && window.innerWidth >= 1000 ? Math.min(window.scrollY * .14, 85) : 0; document.querySelector('.hero-photo').style.setProperty('--parallax', `${offset}px`); const available = document.documentElement.scrollHeight - window.innerHeight; document.querySelector('.reading-progress').style.transform = `scaleX(${available > 0 ? Math.min(window.scrollY / available, 1) : 0})`; framePending = false; }
 window.addEventListener('scroll', () => { if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); } }, { passive: true });
 window.addEventListener('resize', updateScroll); updateScroll();
 const photoDialog = document.querySelector('#photo-dialog');
@@ -36,10 +37,22 @@ const serviceContent = {
   beleza: ['MAQUIAGEM, PENTEADOS E FORMATURAS', 'Pronta para celebrar.', 'Produção para formandos, maquiagem e penteados. Compartilhe suas referências, a data e o horário do evento para combinar seu atendimento.', 'Consultar minha produção'],
   unhas: ['UNHAS E SPA DOS PÉS', 'Seu estilo, até nas pontas.', 'Alongamento de unhas em gel, blindagem, esmaltação em gel, postiça realista e unhas normais. Para os pés, consulte também o spa dos pés e a pedicure.', 'Agendar unhas e pés']
 };
+const serviceImages = {
+  cor: ['mechas-loiras.webp', 'Mechas loiras em cabelo na altura dos ombros'],
+  cortes: ['bob.webp', 'Corte long bob do Studio Francy Aires'],
+  cuidados: ['terapia-capilar.webp', 'Tratamento capilar durante atendimento no lavatório'],
+  beleza: ['producao-formandos.webp', 'Produção de maquiagem e cabelo para formatura'],
+  unhas: ['alongamento-gel.webp', 'Alongamento em gel com esmalte rosa e brilho']
+};
 const serviceTabs = [...document.querySelectorAll('[data-service]')];
 function selectService(tab) {
   serviceTabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
   const content = serviceContent[tab.dataset.service];
+  const [source, description] = serviceImages[tab.dataset.service];
+  const serviceImage = document.querySelector('#service-image');
+  serviceImage.src = source;
+  serviceImage.alt = description;
+  document.querySelector('#service-image-caption').textContent = tab.querySelector('span').textContent;
   ['service-kicker', 'service-title', 'service-description', 'service-cta'].forEach((id, index) => { document.getElementById(id).textContent = content[index]; });
   document.querySelector('#service-cta').href = 'https://wa.me/5591983427660?text=' + encodeURIComponent('Olá! Gostaria de saber mais sobre ' + tab.querySelector('span').textContent + ' no Studio Francy Aires.');
   const panel = document.querySelector('#service-panel');
@@ -82,3 +95,18 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
   updateGalleryControls();
 }));
 updateGalleryControls();
+
+// Os números acompanham as fotos reais disponíveis em cada categoria.
+document.querySelectorAll('[data-filter]').forEach(button => {
+  const count = [...gallery.querySelectorAll('.work')].filter(card => button.dataset.filter === 'all' || card.dataset.category === button.dataset.filter).length;
+  const badge = document.createElement('span');
+  badge.className = 'filter-count';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.textContent = String(count).padStart(2, '0');
+  button.append(badge);
+});
+document.querySelectorAll('.service-list details').forEach(detail => {
+  detail.addEventListener('toggle', () => {
+    if (detail.open) document.querySelectorAll('.service-list details').forEach(other => { if (other !== detail) other.open = false; });
+  });
+});
