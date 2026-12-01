@@ -154,3 +154,26 @@ em,.eyebrow,.immersive .eyebrow,.brand .brand-line,.signature,.contact-details h
 .service-tabs .reveal:nth-child(5){transition-delay:240ms}
 .motion-paused .reveal.pending{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.pending{opacity:1;transform:none;transition:none}}
+
+/* Avaliações em destaque, com fonte e data da consulta. */
+.review-highlight{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:22px;padding:13px 17px;border:1px solid #d7c69e;background:#f4ead7ed;border-radius:4px;font-size:.75rem;max-width:420px;pointer-events:auto}
+.review-highlight strong{font-weight:600}.review-highlight>span:last-child{font-size:.7rem;color:var(--muted)}
+.review-stars{color:#9a803e;letter-spacing:.12em;font-family:Arial,sans-serif;font-size:1rem}
+.reviews{background:linear-gradient(120deg,#f4ead7,#eee0bf);border-bottom:1px solid var(--line)}
+.reviews .section-heading{align-items:center}.reviews h2{font-size:clamp(2.8rem,4.5vw,4.8rem)}
+.review-score{text-align:center;min-width:220px;padding:24px 32px;border:1px solid #d7c69e;background:#f4ead780;border-radius:6px}
+.review-score strong{font:500 4.5rem/.95 'Cormorant Garamond',Georgia,serif;color:var(--light)}
+.review-score>div>span{font-size:1rem;margin-left:8px;color:var(--muted)}
+.review-score .review-stars{display:block;margin-top:12px}.review-score p{font-size:.8rem;margin-top:10px}.review-score .text-link{font-size:.72rem}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.review-card{padding:28px;background:#f7efdf;border:1px solid #d7c69e;border-radius:6px;display:flex;flex-direction:column;box-shadow:0 8px 22px #88774808;min-width:0}
+.review-person{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.review-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#e9d9b3;color:#615438;font-size:.8rem}
+.review-person h3{font-family:Manrope,Arial,sans-serif;font-size:.88rem;font-weight:600}.review-person div>span{display:block;font-size:.67rem;color:var(--muted);margin-top:5px}
+.review-card blockquote{margin:18px 0 28px}.review-card blockquote p{font:500 1.8rem/1.3 'Cormorant Garamond',Georgia,serif;color:var(--light)}
+.review-card .text-link{margin-top:auto;align-self:flex-start;font-size:.7rem}
+.review-footer{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:30px}.review-footer p{font-size:.7rem;max-width:430px}
+.review-grid:focus-visible{outline:2px solid #b89f61;outline-offset:6px}
+@media(min-width:801px){.immersive .hero-copy{padding-top:40px;padding-bottom:155px}.hero-categories{margin-top:22px}.header nav{gap:20px}}
+@media(max-width:1000px) and (min-width:801px){.header{gap:14px}.header nav{gap:12px}.header nav a{font-size:.75rem}.review-card{padding:20px}}
+@media(max-width:800px){.review-highlight{margin-top:20px;padding:12px;gap:8px 12px}.reviews .section-heading{display:block}.review-score{margin-top:28px;width:100%;padding:22px}.reviews h2{font-size:3rem}.review-grid{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding:4px 3px 20px;scrollbar-width:thin;scrollbar-color:#cbb375 #efe2c7}.review-card{flex:0 0 88%;scroll-snap-align:start;padding:23px}.review-footer{flex-direction:column;align-items:flex-start}.review-footer .button{width:100%}}
