@@ -21,7 +21,7 @@ const photoDialog = document.querySelector('#photo-dialog');
 document.querySelectorAll('.photo-open').forEach(button => button.addEventListener('click', () => { const image = document.querySelector('#expanded-photo'); image.src = button.dataset.image; image.alt = button.dataset.caption; document.querySelector('#photo-caption').textContent = button.dataset.caption; photoDialog.showModal(); }));
 document.querySelectorAll('dialog').forEach(dialog => { dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close()); dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } }); });
 document.querySelector('#privacy-open').addEventListener('click', () => document.querySelector('#privacy-dialog').showModal());
-document.querySelector('#load-map').addEventListener('click', () => { const frame = document.createElement('iframe'); frame.title = 'Localização do Studio Francy Aires no Google Maps'; frame.src = 'https://www.google.com/maps?q=Studio+Francy+Aires+Travessa+Curuz%C3%BA+2340+Bel%C3%A9m&output=embed'; frame.referrerPolicy = 'no-referrer'; frame.setAttribute('allowfullscreen', ''); document.querySelector('#map').replaceChildren(frame); });
+document.querySelector('#load-map').addEventListener('click', () => { const frame = document.createElement('iframe'); frame.title = 'Localização do Studio Francy Aires no Google Maps'; frame.src = 'https://www.google.com/maps?q=Studio+Francy+Aires+Travessa+Curuz%C3%BA+2342+Bel%C3%A9m&output=embed'; frame.referrerPolicy = 'no-referrer'; frame.setAttribute('allowfullscreen', ''); document.querySelector('#map').replaceChildren(frame); });
 
 const motionToggle = document.querySelector('.motion-toggle');
 motionToggle.addEventListener('click', () => {
@@ -32,14 +32,16 @@ motionToggle.addEventListener('click', () => {
 const serviceContent = {
   cor: ['MECHAS E COLORIMETRIA', 'Loiros, cobres e morena iluminada.', 'Conte qual cor você tem em mente e como está seu cabelo hoje. Envie uma referência para conversar sobre as possibilidades antes de agendar.', 'Conversar sobre a cor'],
   cortes: ['CORTES E FINALIZAÇÃO', 'Do long bob ao corte em camadas.', 'Curto, médio ou longo: veja os cortes na galeria e leve suas referências. Converse com a Francy sobre o comprimento, o acabamento e a sua rotina.', 'Conversar sobre meu corte'],
-  cuidados: ['TERAPIA E TRATAMENTOS CAPILARES', 'O cuidado começa pela avaliação.', 'Reconstrução, cronograma capilar e selagem fazem parte dos serviços divulgados pelo studio. Conte o histórico do seu cabelo para consultar o atendimento indicado.', 'Consultar um tratamento'],
-  beleza: ['MAQUIAGEM, PENTEADOS E MAIS', 'Para o evento. Para o dia a dia.', 'Maquiagem, penteados, manicure, pedicure, spa dos pés e design de sobrancelhas. Informe o serviço, a data e o horário desejados para consultar a disponibilidade.', 'Consultar meu atendimento']
+  cuidados: ['TERAPIA E TRATAMENTOS CAPILARES', 'O cuidado começa pela avaliação.', 'Terapia capilar, reconstrução e selagem fazem parte dos atendimentos do studio. Conte o histórico do seu cabelo para consultar o atendimento indicado.', 'Consultar um tratamento'],
+  beleza: ['MAQUIAGEM, PENTEADOS E FORMATURAS', 'Pronta para celebrar.', 'Produção para formandos, maquiagem e penteados. Compartilhe suas referências, a data e o horário do evento para combinar seu atendimento.', 'Consultar minha produção'],
+  unhas: ['UNHAS E SPA DOS PÉS', 'Seu estilo, até nas pontas.', 'Alongamento de unhas em gel, blindagem, esmaltação em gel, postiça realista e unhas normais. Para os pés, consulte também o spa dos pés e a pedicure.', 'Agendar unhas e pés']
 };
 const serviceTabs = [...document.querySelectorAll('[data-service]')];
 function selectService(tab) {
   serviceTabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
   const content = serviceContent[tab.dataset.service];
   ['service-kicker', 'service-title', 'service-description', 'service-cta'].forEach((id, index) => { document.getElementById(id).textContent = content[index]; });
+  document.querySelector('#service-cta').href = 'https://wa.me/5591983427660?text=' + encodeURIComponent('Olá! Gostaria de saber mais sobre ' + tab.querySelector('span').textContent + ' no Studio Francy Aires.');
   const panel = document.querySelector('#service-panel');
   panel.setAttribute('aria-labelledby', tab.id);
   panel.classList.remove('switching');
